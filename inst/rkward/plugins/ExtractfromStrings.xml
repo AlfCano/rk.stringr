@@ -1,0 +1,44 @@
+<!DOCTYPE rkplugin >
+<document>
+	<!--
+		this code was generated using the rkwarddev package.
+	perhaps don't make changes here, but in the rkwarddev script instead!
+	-->
+	<code file="ExtractfromStrings.js" />
+	<help file="ExtractfromStrings.rkh" />
+	<!--
+		<dependencies>
+		</dependencies>
+	-->
+	<logic>
+		<!--
+			<convert id="!edit!" sources="!edit!" mode="equals" standard="!edit!" />
+		-->
+		<!--
+			<connect governor="!edit!.state" client="!edit!.enabled" />
+		-->
+	</logic>
+	<dialog label="Extract from Strings">
+		<row id="row_vSEOEOFEEE">
+			<varselector id="extract_selector" />
+			<column id="clm_vSEOEOFEEE">
+				<varslot id="extract_string" label="String or vector to extract from" source="extract_selector" required="true" />
+				<frame label="Extraction Options" id="frm_ExtrctnO">
+					<dropdown id="extract_func" label="Function">
+						<option label="Extract by position (str_sub)" value="str_sub" checked="true" />
+						<option label="Extract first matching group (str_extract)" value="str_extract" />
+						<option label="Extract all matching groups (str_extract_all)" value="str_extract_all" />
+						<option label="Extract capture groups (str_match)" value="str_match" />
+					</dropdown>
+					<input label="Pattern (for extract/match)" id="extract_pattern" />
+					<row id="row_spnbxlS1E5">
+						<spinbox label="Start position (for str_sub)" id="extract_start" initial="1" />
+						<spinbox label="End position (for str_sub)" id="extract_end" initial="5" />
+					</row>
+				</frame>
+				<saveobject label="Save result as" checkable="true" checked="true" initial="stringr.extracted" id="extract_save" />
+				<preview label="Preview" id="prv_Preview" mode="data" />
+			</column>
+		</row>
+	</dialog>
+</document>

@@ -1,0 +1,41 @@
+<!DOCTYPE rkplugin >
+<document>
+	<!--
+		this code was generated using the rkwarddev package.
+	perhaps don't make changes here, but in the rkwarddev script instead!
+	-->
+	<code file="StringManipulationstringr.js" />
+	<help file="StringManipulationstringr.rkh" />
+	<!--
+		<dependencies>
+		</dependencies>
+	-->
+	<logic>
+		<!--
+			<convert id="!edit!" sources="!edit!" mode="equals" standard="!edit!" />
+		-->
+		<!--
+			<connect governor="!edit!.state" client="!edit!.enabled" />
+		-->
+	</logic>
+	<dialog label="Detect &amp; Locate Matches (stringr)">
+		<column id="clm_rSSPDFDFFD">
+			<row id="row_vrslctrddS">
+				<varselector id="detect_selector" />
+				<varslot id="detect_string" label="String or vector to search" source="detect_selector" required="true" />
+			</row>
+			<input label="Pattern (regular expression)" id="detect_pattern" />
+			<frame label="Detection Function" id="frm_DtctnFnc">
+				<dropdown id="detect_func" label="Function">
+					<option label="Detect matches (TRUE/FALSE)" value="str_detect" checked="true" />
+					<option label="Count number of matches" value="str_count" />
+					<option label="Locate first match position" value="str_locate" />
+					<option label="Locate all match positions" value="str_locate_all" />
+					<option label="Check if string starts with pattern" value="str_starts" />
+					<option label="Check if string ends with pattern" value="str_ends" />
+				</dropdown>
+			</frame>
+			<saveobject label="Save result as" checkable="true" checked="true" initial="stringr.detected" id="detect_save" />
+		</column>
+	</dialog>
+</document>

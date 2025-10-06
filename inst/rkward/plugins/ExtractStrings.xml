@@ -1,0 +1,43 @@
+<!DOCTYPE rkplugin >
+<document>
+	<!--
+		this code was generated using the rkwarddev package.
+	perhaps don't make changes here, but in the rkwarddev script instead!
+	-->
+	<code file="ExtractStrings.js" />
+	<help file="ExtractStrings.rkh" />
+	<!--
+		<dependencies>
+		</dependencies>
+	-->
+	<logic>
+		<!--
+			<convert id="!edit!" sources="!edit!" mode="equals" standard="!edit!" />
+		-->
+		<!--
+			<connect governor="!edit!.state" client="!edit!.enabled" />
+		-->
+	</logic>
+	<dialog label="Extract from Strings (stringr)">
+		<column id="clm_rSSEOEOFEE">
+			<row id="row_vrslctrdsS">
+				<varselector id="subset_selector" />
+				<varslot id="subset_string" label="String or vector to subset" source="subset_selector" required="true" />
+			</row>
+			<frame label="Extraction Options" id="frm_ExtrctnO">
+				<dropdown id="subset_func" label="Function">
+					<option label="Extract by position (str_sub)" value="str_sub" checked="true" />
+					<option label="Extract first matching group (str_extract)" value="str_extract" />
+					<option label="Extract all matching groups (str_extract_all)" value="str_extract_all" />
+					<option label="Extract capture groups (str_match)" value="str_match" />
+				</dropdown>
+				<input label="Pattern (for extract/match)" id="subset_pattern" />
+				<row id="row_spnbxlS1E5">
+					<spinbox label="Start position (for str_sub)" id="subset_start" initial="1" />
+					<spinbox label="End position (for str_sub)" id="subset_end" initial="5" />
+				</row>
+			</frame>
+			<saveobject label="Save result as" checkable="true" checked="true" initial="stringr.subset" id="subset_save" />
+		</column>
+	</dialog>
+</document>

@@ -1,0 +1,41 @@
+<!DOCTYPE rkplugin >
+<document>
+	<!--
+		this code was generated using the rkwarddev package.
+	perhaps don't make changes here, but in the rkwarddev script instead!
+	-->
+	<code file="JoinSplit.js" />
+	<help file="JoinSplit.rkh" />
+	<!--
+		<dependencies>
+		</dependencies>
+	-->
+	<logic>
+		<!--
+			<convert id="!edit!" sources="!edit!" mode="equals" standard="!edit!" />
+		-->
+		<!--
+			<connect governor="!edit!.state" client="!edit!.enabled" />
+		-->
+	</logic>
+	<dialog label="Join and Split Strings (stringr)">
+		<column id="clm_rSSFOFOFSS">
+			<row id="row_vrslctrdjS">
+				<varselector id="js_split_selector" />
+				<varslot id="js_split_string" label="String or vector to process" source="js_split_selector" required="true" />
+			</row>
+			<frame label="Function Options" id="frm_FnctnOpt">
+				<dropdown id="js_func" label="Function">
+					<option label="Split into a list of pieces" value="str_split" checked="true" />
+					<option label="Split into a fixed number of pieces" value="str_split_fixed" />
+					<option label="Combine multiple vectors into one" value="str_c" />
+					<option label="Flatten a vector with a separator" value="str_flatten" />
+				</dropdown>
+				<input label="Pattern to split by/Separator" id="js_pattern" />
+				<spinbox label="Number of pieces (for str_split_fixed)" id="js_n_pieces" initial="2" />
+				<input label="Vectors to combine (comma-separated, e.g., vec1, vec2)" id="js_str_c_input" />
+			</frame>
+			<saveobject label="Save result as" checkable="true" checked="true" initial="stringr.joined_split" id="js_save" />
+		</column>
+	</dialog>
+</document>

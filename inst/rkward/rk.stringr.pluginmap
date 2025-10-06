@@ -1,0 +1,158 @@
+<!DOCTYPE
+	rkpluginmap
+>
+<document
+	base_prefix=""
+	namespace="DetectLocateMatches"
+	id="DetectLocateMatches_rkward"
+	po_id="DetectLocateMatches_rkward"
+	priority="medium"
+>
+	<!--
+		this code was generated using the rkwarddev package.
+	perhaps don't make changes here, but in the rkwarddev script instead!
+	-->
+	<dependencies
+		rkward_min_version="0.7.0"
+		R_min_version="3.5.0"
+	>
+	</dependencies>
+	<about
+		name="rk.stringr"
+		shortinfo="An RKWard plugin for string manipulation using the 'stringr' library."
+		longinfo="An RKWard plugin for string manipulation using the 'stringr' library."
+		version="0.1.0"
+		releasedate="2025-10-05"
+		url="https://github.com/AlfCano/"
+		license="GPL (&gt;= 3)"
+	>
+		<author
+			given="Alfonso"
+			family="Cano"
+			email="alfonso.cano@correo.buap.mx"
+			role="aut, cre"
+		/>
+	</about>
+	<require
+		map="rkward::menu"
+	/>
+	<require
+		map="rkward::embedded"
+	/>
+	<components>
+		<component
+			id="cmp_DetectLocatMtchsMttStrngs"
+			label="Mutate Strings"
+			type="standard"
+			file="plugins/MutateStrings.xml"
+		>
+		</component>
+		<component
+			id="cmp_DtctLctMtchsExtrctfrmStrn"
+			label="Extract from Strings"
+			type="standard"
+			file="plugins/ExtractfromStrings.xml"
+		>
+		</component>
+		<component
+			id="cmp_DetectLoctMtchsSpltStrngs"
+			label="Split Strings"
+			type="standard"
+			file="plugins/SplitStrings.xml"
+		>
+		</component>
+		<component
+			id="cmp_DtctLctMtchsMngStrngLngth"
+			label="Manage String Length"
+			type="standard"
+			file="plugins/ManageStringLength.xml"
+		>
+		</component>
+		<component
+			id="cmp_DetctLctMtchsDtctLctMtchs"
+			label="Detect &amp; Locate Matches"
+			type="standard"
+			file="plugins/DetectLocateMatches.xml"
+		>
+		</component>
+	</components>
+	<hierarchy>
+		<menu
+			id="data"
+			label="Data"
+		>
+			<menu
+				id="StringManipulationstringr"
+				label="String Manipulation (stringr)"
+			>
+				<entry
+					component="cmp_DetectLocatMtchsMttStrngs"
+				/>
+			</menu>
+		</menu>
+		<menu
+			id="data"
+			label="Data"
+		>
+			<menu
+				id="StringManipulationstringr"
+				label="String Manipulation (stringr)"
+			>
+				<entry
+					component="cmp_DtctLctMtchsExtrctfrmStrn"
+				/>
+			</menu>
+		</menu>
+		<menu
+			id="data"
+			label="Data"
+		>
+			<menu
+				id="StringManipulationstringr"
+				label="String Manipulation (stringr)"
+			>
+				<entry
+					component="cmp_DetectLoctMtchsSpltStrngs"
+				/>
+			</menu>
+		</menu>
+		<menu
+			id="data"
+			label="Data"
+		>
+			<menu
+				id="StringManipulationstringr"
+				label="String Manipulation (stringr)"
+			>
+				<entry
+					component="cmp_DtctLctMtchsMngStrngLngth"
+				/>
+			</menu>
+		</menu>
+		<menu
+			id="data"
+			label="Data"
+		>
+			<menu
+				id="StringManipulationstringr"
+				label="String Manipulation (stringr)"
+			>
+				<entry
+					component="cmp_DetctLctMtchsDtctLctMtchs"
+				/>
+			</menu>
+		</menu>
+	</hierarchy>
+	<!--
+		<context
+			id="x11"
+		>
+		</context>
+	-->
+	<!--
+		<context
+			id="import"
+		>
+		</context>
+	-->
+</document>

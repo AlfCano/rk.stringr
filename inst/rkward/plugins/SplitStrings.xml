@@ -1,0 +1,39 @@
+<!DOCTYPE rkplugin >
+<document>
+	<!--
+		this code was generated using the rkwarddev package.
+	perhaps don't make changes here, but in the rkwarddev script instead!
+	-->
+	<code file="SplitStrings.js" />
+	<help file="SplitStrings.rkh" />
+	<!--
+		<dependencies>
+		</dependencies>
+	-->
+	<logic>
+		<!--
+			<convert id="!edit!" sources="!edit!" mode="equals" standard="!edit!" />
+		-->
+		<!--
+			<connect governor="!edit!.state" client="!edit!.enabled" />
+		-->
+	</logic>
+	<dialog label="Split Strings">
+		<row id="row_vSFOFOFSSP">
+			<varselector id="split_selector" />
+			<column id="clm_vSFOFOFSSP">
+				<varslot id="split_string" label="String or vector to split" source="split_selector" required="true" />
+				<frame label="Function Options" id="frm_FnctnOpt">
+					<dropdown id="split_func" label="Function">
+						<option label="Split into a list of pieces" value="str_split" checked="true" />
+						<option label="Split into a fixed number of pieces" value="str_split_fixed" />
+					</dropdown>
+					<input label="Pattern to split by" id="split_pattern" />
+					<spinbox label="Number of pieces (for str_split_fixed)" id="split_n_pieces" initial="2" />
+				</frame>
+				<saveobject label="Save result as" checkable="true" checked="true" initial="stringr.split" id="split_save" />
+				<preview label="Preview" id="prv_Preview" mode="data" />
+			</column>
+		</row>
+	</dialog>
+</document>

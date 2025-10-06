@@ -1,0 +1,39 @@
+<!DOCTYPE rkplugin >
+<document>
+	<!--
+		this code was generated using the rkwarddev package.
+	perhaps don't make changes here, but in the rkwarddev script instead!
+	-->
+	<code file="MutateStrings.js" />
+	<help file="MutateStrings.rkh" />
+	<!--
+		<dependencies>
+		</dependencies>
+	-->
+	<logic>
+		<!--
+			<convert id="!edit!" sources="!edit!" mode="equals" standard="!edit!" />
+		-->
+		<!--
+			<connect governor="!edit!.state" client="!edit!.enabled" />
+		-->
+	</logic>
+	<dialog label="Mutate Strings">
+		<row id="row_vSMFMFFCCC">
+			<varselector id="mutate_selector" />
+			<column id="clm_vSMFMFFCCC">
+				<varslot id="mutate_string" label="String or vector to mutate" source="mutate_selector" required="true" />
+				<frame label="Mutation Function" id="frm_MttnFnct">
+					<dropdown id="mutate_func" label="Function">
+						<option label="Convert to lower case" value="str_to_lower" checked="true" />
+						<option label="Convert to upper case" value="str_to_upper" />
+						<option label="Convert to title case" value="str_to_title" />
+						<option label="Convert to sentence case" value="str_to_sentence" />
+					</dropdown>
+				</frame>
+				<saveobject label="Save result as" checkable="true" checked="true" initial="stringr.mutated" id="mutate_save" />
+				<preview label="Preview" id="prv_Preview" mode="data" />
+			</column>
+		</row>
+	</dialog>
+</document>
