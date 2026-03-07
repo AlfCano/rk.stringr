@@ -1,0 +1,181 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: rk.stringr 0.1.1\n"
+"Report-Msgid-Bugs-To: alfonso.cano@correo.buap.mx\n"
+"POT-Creation-Date: 2026-03-07 07:41-0600\n"
+"PO-Revision-Date: 2026-03-07 07:41-0600\n"
+"Last-Translator: Alfonso Cano <alfonso.cano@correo.buap.mx>\n"
+"Language-Team: German <rkward-devel@kde.org>\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+# --- Hierarchy & Plugin Names ---
+
+msgid "String Manipulation (stringr)"
+msgstr "Zeichenkettenmanipulation (stringr)"
+
+msgid "Detect & Locate Matches"
+msgstr "Übereinstimmungen erkennen & lokalisieren"
+
+msgid "Mutate Strings"
+msgstr "Zeichenketten ändern"
+
+msgid "Extract from Strings"
+msgstr "Aus Zeichenketten extrahieren"
+
+msgid "Split Strings"
+msgstr "Zeichenketten teilen"
+
+msgid "Manage String Length"
+msgstr "Zeichenkettenlänge verwalten"
+
+# --- Main: Detect Matches ---
+
+msgid "Detect, locate, or count pattern matches in a character vector."
+msgstr "Musterübereinstimmungen in einem Zeichenvektor erkennen, lokalisieren oder zählen."
+
+msgid "String or vector to search"
+msgstr "Zu durchsuchende Zeichenkette oder Vektor"
+
+msgid "Pattern (regular expression)"
+msgstr "Muster (regulärer Ausdruck)"
+
+msgid "Detection Function"
+msgstr "Erkennungsfunktion"
+
+msgid "Detect matches (TRUE/FALSE)"
+msgstr "Übereinstimmungen erkennen (WAHR/FALSCH)"
+
+msgid "Count number of matches"
+msgstr "Anzahl der Übereinstimmungen zählen"
+
+msgid "Locate first match position"
+msgstr "Position der ersten Übereinstimmung lokalisieren"
+
+msgid "Locate all match positions"
+msgstr "Alle Übereinstimmungspositionen lokalisieren"
+
+msgid "Check if string starts with pattern"
+msgstr "Prüfen, ob Zeichenkette mit Muster beginnt"
+
+msgid "Check if string ends with pattern"
+msgstr "Prüfen, ob Zeichenkette mit Muster endet"
+
+msgid "Save result as"
+msgstr "Ergebnis speichern als"
+
+msgid "Detection result saved as: "
+msgstr "Erkennungsergebnis gespeichert als: "
+
+# --- Component 1: Mutate Strings ---
+
+msgid "String or vector to mutate"
+msgstr "Zu ändernde Zeichenkette oder Vektor"
+
+msgid "Mutation Function"
+msgstr "Änderungsfunktion"
+
+msgid "Convert to lower case"
+msgstr "In Kleinbuchstaben umwandeln"
+
+msgid "Convert to upper case"
+msgstr "In Großbuchstaben umwandeln"
+
+msgid "Convert to title case"
+msgstr "In Titelschreibweise umwandeln"
+
+msgid "Convert to sentence case"
+msgstr "In Satzschreibweise umwandeln"
+
+msgid "Mutated string saved as: "
+msgstr "Geänderte Zeichenkette gespeichert als: "
+
+# --- Component 2: Extract ---
+
+msgid "String or vector to extract from"
+msgstr "Zeichenkette oder Vektor, aus dem extrahiert wird"
+
+msgid "Pattern (for extract/match)"
+msgstr "Muster (für Extraktion/Abgleich)"
+
+msgid "Start position (for str_sub)"
+msgstr "Startposition (für str_sub)"
+
+msgid "End position (for str_sub)"
+msgstr "Endposition (für str_sub)"
+
+msgid "Extraction Options"
+msgstr "Extraktionsoptionen"
+
+msgid "Extract by position (str_sub)"
+msgstr "Nach Position extrahieren (str_sub)"
+
+msgid "Extract first matching group (str_extract)"
+msgstr "Erste passende Gruppe extrahieren (str_extract)"
+
+msgid "Extract all matching groups (str_extract_all)"
+msgstr "Alle passenden Gruppen extrahieren (str_extract_all)"
+
+msgid "Extract capture groups (str_match)"
+msgstr "Erfassungsgruppen extrahieren (str_match)"
+
+msgid "Extraction result saved as: "
+msgstr "Extraktionsergebnis gespeichert als: "
+
+# --- Component 3: Split ---
+
+msgid "String or vector to split"
+msgstr "Zu teilende Zeichenkette oder Vektor"
+
+msgid "Pattern to split by"
+msgstr "Muster zum Teilen"
+
+msgid "Number of pieces (for str_split_fixed)"
+msgstr "Anzahl der Stücke (für str_split_fixed)"
+
+msgid "Function Options"
+msgstr "Funktionsoptionen"
+
+msgid "Split into a list of pieces"
+msgstr "In eine Liste von Stücken teilen"
+
+msgid "Split into a fixed number of pieces"
+msgstr "In eine feste Anzahl von Stücken teilen"
+
+msgid "Split result saved as: "
+msgstr "Teilungsergebnis gespeichert als: "
+
+# --- Component 4: Manage Length ---
+
+msgid "String or vector to manage"
+msgstr "Zu verwaltende Zeichenkette oder Vektor"
+
+msgid "Width"
+msgstr "Breite"
+
+msgid "Side"
+msgstr "Seite"
+
+msgid "Management Options"
+msgstr "Verwaltungsoptionen"
+
+msgid "Trim whitespace"
+msgstr "Leerzeichen entfernen (Trim)"
+
+msgid "Squish whitespace"
+msgstr "Leerzeichen stauchen (Squish)"
+
+msgid "Get string length(s)"
+msgstr "Zeichenkettenlänge(n) abrufen"
+
+msgid "Pad string to a fixed width"
+msgstr "Zeichenkette auf feste Breite auffüllen (Pad)"
+
+msgid "Truncate string to a fixed width"
+msgstr "Zeichenkette auf feste Breite kürzen"
+
+msgid "Result saved as: "
+msgstr "Ergebnis gespeichert als: "

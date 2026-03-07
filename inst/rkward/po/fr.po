@@ -1,0 +1,181 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: rk.stringr 0.1.1\n"
+"Report-Msgid-Bugs-To: alfonso.cano@correo.buap.mx\n"
+"POT-Creation-Date: 2026-03-07 07:41-0600\n"
+"PO-Revision-Date: 2026-03-07 07:41-0600\n"
+"Last-Translator: Alfonso Cano <alfonso.cano@correo.buap.mx>\n"
+"Language-Team: French <rkward-devel@kde.org>\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+# --- Hierarchy & Plugin Names ---
+
+msgid "String Manipulation (stringr)"
+msgstr "Manipulation de Chaînes (stringr)"
+
+msgid "Detect & Locate Matches"
+msgstr "Détecter et Localiser Correspondances"
+
+msgid "Mutate Strings"
+msgstr "Muter Chaînes"
+
+msgid "Extract from Strings"
+msgstr "Extraire depuis Chaînes"
+
+msgid "Split Strings"
+msgstr "Diviser Chaînes"
+
+msgid "Manage String Length"
+msgstr "Gérer Longueur de Chaîne"
+
+# --- Main: Detect Matches ---
+
+msgid "Detect, locate, or count pattern matches in a character vector."
+msgstr "Détecter, localiser ou compter les correspondances de motifs dans un vecteur."
+
+msgid "String or vector to search"
+msgstr "Chaîne ou vecteur à chercher"
+
+msgid "Pattern (regular expression)"
+msgstr "Motif (expression régulière)"
+
+msgid "Detection Function"
+msgstr "Fonction de Détection"
+
+msgid "Detect matches (TRUE/FALSE)"
+msgstr "Détecter correspondances (VRAI/FAUX)"
+
+msgid "Count number of matches"
+msgstr "Compter nombre de correspondances"
+
+msgid "Locate first match position"
+msgstr "Localiser position première correspondance"
+
+msgid "Locate all match positions"
+msgstr "Localiser toutes positions correspondances"
+
+msgid "Check if string starts with pattern"
+msgstr "Vérifier si chaîne commence par motif"
+
+msgid "Check if string ends with pattern"
+msgstr "Vérifier si chaîne finit par motif"
+
+msgid "Save result as"
+msgstr "Enregistrer le résultat sous"
+
+msgid "Detection result saved as: "
+msgstr "Résultat détection enregistré sous : "
+
+# --- Component 1: Mutate Strings ---
+
+msgid "String or vector to mutate"
+msgstr "Chaîne ou vecteur à muter"
+
+msgid "Mutation Function"
+msgstr "Fonction de Mutation"
+
+msgid "Convert to lower case"
+msgstr "Convertir en minuscules"
+
+msgid "Convert to upper case"
+msgstr "Convertir en majuscules"
+
+msgid "Convert to title case"
+msgstr "Convertir en Casse Titre"
+
+msgid "Convert to sentence case"
+msgstr "Convertir en Casse phrase"
+
+msgid "Mutated string saved as: "
+msgstr "Chaîne mutée enregistrée sous : "
+
+# --- Component 2: Extract ---
+
+msgid "String or vector to extract from"
+msgstr "Chaîne ou vecteur d'où extraire"
+
+msgid "Pattern (for extract/match)"
+msgstr "Motif (pour extraire/correspondre)"
+
+msgid "Start position (for str_sub)"
+msgstr "Position début (pour str_sub)"
+
+msgid "End position (for str_sub)"
+msgstr "Position fin (pour str_sub)"
+
+msgid "Extraction Options"
+msgstr "Options d'Extraction"
+
+msgid "Extract by position (str_sub)"
+msgstr "Extraire par position (str_sub)"
+
+msgid "Extract first matching group (str_extract)"
+msgstr "Extraire premier groupe correspondant (str_extract)"
+
+msgid "Extract all matching groups (str_extract_all)"
+msgstr "Extraire tous groupes correspondants (str_extract_all)"
+
+msgid "Extract capture groups (str_match)"
+msgstr "Extraire groupes de capture (str_match)"
+
+msgid "Extraction result saved as: "
+msgstr "Résultat extraction enregistré sous : "
+
+# --- Component 3: Split ---
+
+msgid "String or vector to split"
+msgstr "Chaîne ou vecteur à diviser"
+
+msgid "Pattern to split by"
+msgstr "Motif de division"
+
+msgid "Number of pieces (for str_split_fixed)"
+msgstr "Nombre de morceaux (pour str_split_fixed)"
+
+msgid "Function Options"
+msgstr "Options de Fonction"
+
+msgid "Split into a list of pieces"
+msgstr "Diviser en une liste de morceaux"
+
+msgid "Split into a fixed number of pieces"
+msgstr "Diviser en un nombre fixe de morceaux"
+
+msgid "Split result saved as: "
+msgstr "Résultat division enregistré sous : "
+
+# --- Component 4: Manage Length ---
+
+msgid "String or vector to manage"
+msgstr "Chaîne ou vecteur à gérer"
+
+msgid "Width"
+msgstr "Largeur"
+
+msgid "Side"
+msgstr "Côté"
+
+msgid "Management Options"
+msgstr "Options de Gestion"
+
+msgid "Trim whitespace"
+msgstr "Rogner espaces blancs (Trim)"
+
+msgid "Squish whitespace"
+msgstr "Compresser espaces blancs (Squish)"
+
+msgid "Get string length(s)"
+msgstr "Obtenir longueur(s) chaîne"
+
+msgid "Pad string to a fixed width"
+msgstr "Remplir chaîne à largeur fixe (Pad)"
+
+msgid "Truncate string to a fixed width"
+msgstr "Tronquer chaîne à largeur fixe"
+
+msgid "Result saved as: "
+msgstr "Résultat enregistré sous : "

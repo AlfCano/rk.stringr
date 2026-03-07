@@ -19,15 +19,14 @@ local({
     ),
     about = list(
       desc = "An RKWard plugin for string manipulation using the 'stringr' library.",
-      version = "0.1.0",
-      url = "https://github.com/AlfCano/", # Placeholder URL
+      version = "0.1.1",
+      url = "https://github.com/AlfCano/rk.stringr",
       license = "GPL (>= 3)"
     )
   )
 
   dependencies.info <- rk.XML.dependencies(
     dependencies = list(
-      rkward.min = "0.7.0",
       R.min = "3.5.0",
       package = list(name = "stringr", min = "1.4.0", repository = "CRAN")
     )
@@ -357,7 +356,7 @@ local({
         name = "Detect & Locate Matches",
         hierarchy = list("data","String Manipulation (stringr)")
     ),
-    path = "./rk.stringr",
+    path = ".",
     create = c("pmap", "xml", "js", "desc", "rkh"),
     load = TRUE,
     overwrite = TRUE,

@@ -13,7 +13,6 @@
 	perhaps don't make changes here, but in the rkwarddev script instead!
 	-->
 	<dependencies
-		rkward_min_version="0.7.0"
 		R_min_version="3.5.0"
 	>
 	</dependencies>
@@ -21,9 +20,9 @@
 		name="rk.stringr"
 		shortinfo="An RKWard plugin for string manipulation using the 'stringr' library."
 		longinfo="An RKWard plugin for string manipulation using the 'stringr' library."
-		version="0.1.0"
-		releasedate="2025-10-05"
-		url="https://github.com/AlfCano/"
+		version="0.1.1"
+		releasedate="2026-03-07"
+		url="https://github.com/AlfCano/rk.stringr"
 		license="GPL (&gt;= 3)"
 	>
 		<author
