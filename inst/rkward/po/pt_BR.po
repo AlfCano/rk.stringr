@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: rk.stringr 0.1.1\n"
+"Project-Id-Version: rk.stringr 0.2.0\n"
 "Report-Msgid-Bugs-To: alfonso.cano@correo.buap.mx\n"
 "POT-Creation-Date: 2026-03-07 07:41-0600\n"
 "PO-Revision-Date: 2026-03-07 07:41-0600\n"
@@ -37,9 +37,6 @@ msgstr "Gerenciar Comprimento de Strings"
 msgid "Detect, locate, or count pattern matches in a character vector."
 msgstr "Detectar, localizar ou contar correspondências de padrão em um vetor de caracteres."
 
-msgid "String or vector to search"
-msgstr "String ou vetor para buscar"
-
 msgid "Pattern (regular expression)"
 msgstr "Padrão (expressão regular)"
 
@@ -70,11 +67,6 @@ msgstr "Salvar resultado como"
 msgid "Detection result saved as: "
 msgstr "Resultado da detecção salvo como: "
 
-# --- Component 1: Mutate Strings ---
-
-msgid "String or vector to mutate"
-msgstr "String ou vetor para mutar"
-
 msgid "Mutation Function"
 msgstr "Função de Mutação"
 
@@ -92,11 +84,6 @@ msgstr "Converter para Frase"
 
 msgid "Mutated string saved as: "
 msgstr "String mutada salva como: "
-
-# --- Component 2: Extract ---
-
-msgid "String or vector to extract from"
-msgstr "String ou vetor de onde extrair"
 
 msgid "Pattern (for extract/match)"
 msgstr "Padrão (para extrair/corresponder)"
@@ -125,11 +112,6 @@ msgstr "Extrair grupos de captura (str_match)"
 msgid "Extraction result saved as: "
 msgstr "Resultado da extração salvo como: "
 
-# --- Component 3: Split ---
-
-msgid "String or vector to split"
-msgstr "String ou vetor para dividir"
-
 msgid "Pattern to split by"
 msgstr "Padrão para dividir"
 
@@ -147,11 +129,6 @@ msgstr "Dividir em um número fixo de pedaços"
 
 msgid "Split result saved as: "
 msgstr "Resultado da divisão salvo como: "
-
-# --- Component 4: Manage Length ---
-
-msgid "String or vector to manage"
-msgstr "String ou vetor para gerenciar"
 
 msgid "Width"
 msgstr "Largura"
@@ -179,3 +156,21 @@ msgstr "Truncar string para largura fixa"
 
 msgid "Result saved as: "
 msgstr "Resultado salvo como: "
+
+msgid "Data Frame (Optional, for Batch & Auto-Focus)"
+msgstr "Data Frame (Opcional, para Lote e Auto-Focus)"
+
+msgid "String variable(s) or vector"
+msgstr "Variável(is) de texto ou vetor"
+
+msgid "New column suffix (Blank = overwrite, batch only)"
+msgstr "Sufixo para novas colunas (Vazio = sobrescrever, apenas lote)"
+
+msgid "Data"
+msgstr "Dados"
+
+msgid "Options"
+msgstr "Opções"
+
+msgid "Output"
+msgstr "Saída"

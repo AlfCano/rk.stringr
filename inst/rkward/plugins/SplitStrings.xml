@@ -11,27 +11,41 @@
 		</dependencies>
 	-->
 	<logic>
-		<!--
-			<convert id="!edit!" sources="!edit!" mode="equals" standard="!edit!" />
-		-->
-		<!--
-			<connect governor="!edit!.state" client="!edit!.enabled" />
-		-->
+		<connect governor="split_df.available" client="split_selector.root" />
 	</logic>
 	<dialog label="Split Strings">
-		<row id="row_vSFOFOFSSP">
+		<row id="row_vDDDFOBAFS">
 			<varselector id="split_selector" />
-			<column id="clm_vSFOFOFSSP">
-				<varslot id="split_string" label="String or vector to split" source="split_selector" required="true" />
-				<frame label="Function Options" id="frm_FnctnOpt">
-					<dropdown id="split_func" label="Function">
-						<option label="Split into a list of pieces" value="str_split" checked="true" />
-						<option label="Split into a fixed number of pieces" value="str_split_fixed" />
-					</dropdown>
-					<input label="Pattern to split by" id="split_pattern" />
-					<spinbox label="Number of pieces (for str_split_fixed)" id="split_n_pieces" initial="2" />
-				</frame>
-				<saveobject label="Save result as" checkable="true" checked="true" initial="stringr.split" id="split_save" />
+			<column id="clm_tDDDFOBAFS">
+				<tabbook>
+					<tab label="Data" id="tab_Data">
+						<column id="clm_vrsDFOBAFS">
+							<varslot id="split_df" label="Data Frame (Optional, for Batch &amp; Auto-Focus)" source="split_selector" classes="data.frame" />
+							<varslot id="split_string" label="String variable(s) or vector" source="split_selector" required="true" multi="true" />
+							<stretch />
+						</column>
+					</tab>
+					<tab label="Options" id="tab_Options">
+						<column id="clm_fFOFOFSSPN">
+							<frame label="Function Options" id="frm_FnctnOpt">
+								<dropdown id="split_func" label="Function">
+									<option label="Split into a list of pieces" value="str_split" checked="true" />
+									<option label="Split into a fixed number of pieces" value="str_split_fixed" />
+								</dropdown>
+								<input label="Pattern to split by" id="split_pattern" />
+								<spinbox label="Number of pieces (for str_split_fixed)" id="split_n_pieces" initial="2" />
+							</frame>
+							<stretch />
+						</column>
+					</tab>
+					<tab label="Output" id="tab_Output">
+						<column id="clm_inptlblNBS">
+							<input label="New column suffix (Blank = overwrite, batch only)" id="split_sfx" />
+							<saveobject label="Save result as" checkable="true" checked="true" initial="stringr.split" id="split_save" />
+							<stretch />
+						</column>
+					</tab>
+				</tabbook>
 				<preview label="Preview" id="prv_Preview" mode="data" />
 			</column>
 		</row>

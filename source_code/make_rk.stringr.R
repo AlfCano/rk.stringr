@@ -19,7 +19,7 @@ local({
     ),
     about = list(
       desc = "An RKWard plugin for string manipulation using the 'stringr' library.",
-      version = "0.1.1",
+      version = "0.2.0",
       url = "https://github.com/AlfCano/rk.stringr",
       license = "GPL (>= 3)"
     )
@@ -32,6 +32,72 @@ local({
     )
   )
 
+  js_helpers <- "
+    function cleanStr(val) {
+        if(!val) return '';
+        return val.replace(/\\\\/g, '\\\\\\\\').replace(/'/g, \"\\\\'\").replace(/\"/g, '\\\\\"');
+    }
+
+    function parseVar(fullPath) {
+        if (!fullPath) return '';
+        var raw_col = '';
+        if (fullPath.indexOf('[[') > -1) {
+            var parts = fullPath.split('[[');
+            var inner = parts[1].replace(']]', '');
+            raw_col = inner.replace(/[\"']/g, '');
+        } else if (fullPath.indexOf('$') > -1) {
+            raw_col = fullPath.split('$')[1];
+        } else {
+            raw_col = fullPath;
+        }
+        return raw_col;
+    }
+
+    function emitStringr(df_id, vars_id, sfx_id, out_name, fn_expr, is_prev) {
+        var df = getValue(df_id);
+        var raw_vars = getValue(vars_id);
+        if (!raw_vars) return;
+        var sfx = cleanStr(getValue(sfx_id));
+
+        if (df === '') {
+            var vec_expr = raw_vars.split('\\n').filter(Boolean)[0];
+            var call_str = fn_expr.replace('__STR__', vec_expr);
+            if (is_prev) {
+                echo('res_tmp <- ' + call_str + '\\n');
+                echo('if (is.list(res_tmp) && !is.data.frame(res_tmp)) res_tmp <- vapply(res_tmp, function(x) paste(unlist(x), collapse = \"; \"), character(1))\\n');
+                echo('preview_data <- utils::head(as.data.frame(res_tmp), 50)\\n');
+            } else {
+                echo(out_name + ' <- ' + call_str + '\\n');
+            }
+        } else {
+            var cols = raw_vars.split('\\n').map(parseVar).filter(Boolean);
+            if (cols.length === 0) return;
+            var cols_r = 'c(' + cols.map(function(c){ return '\"' + c + '\"'; }).join(', ') + ')';
+            var tgt = is_prev ? 'preview_data' : out_name;
+
+            if (is_prev) {
+                echo(tgt + ' <- utils::head(as.data.frame(' + df + '), 50)\\n');
+            } else {
+                echo(tgt + ' <- as.data.frame(' + df + ')\\n');
+            }
+
+            var loop_call = fn_expr.replace('__STR__', tgt + '[[col_nm]]');
+            echo('for (col_nm in ' + cols_r + ') {\\n');
+            echo('  out_col <- if (\"' + sfx + '\" != \"\") paste0(col_nm, \"' + sfx + '\") else col_nm\\n');
+            echo('  val_res <- ' + loop_call + '\\n');
+            echo('  if (is.matrix(val_res)) {\\n');
+            echo('    colnames(val_res) <- paste0(out_col, \"_\", seq_len(ncol(val_res)))\\n');
+            echo('    for (j in seq_len(ncol(val_res))) ' + tgt + '[[colnames(val_res)[j]]] <- val_res[, j]\\n');
+            echo('  } else if (is.list(val_res)) {\\n');
+            echo('    ' + tgt + '[[out_col]] <- vapply(val_res, function(x) paste(unlist(x), collapse = \"; \"), character(1))\\n');
+            echo('  } else {\\n');
+            echo('    ' + tgt + '[[out_col]] <- val_res\\n');
+            echo('  }\\n');
+            echo('}\\n');
+        }
+    }
+  "
+
   # =========================================================================================
   # Main Plugin: Detect Matches
   # =========================================================================================
@@ -41,7 +107,11 @@ local({
   )
 
   detect_selector <- rk.XML.varselector(id.name="detect_selector")
-  detect_slot <- rk.XML.varslot("String or vector to search", source="detect_selector", required=TRUE, id.name="detect_string")
+
+  detect_df <- rk.XML.varslot("Data Frame (Optional, for Batch & Auto-Focus)", source="detect_selector", classes="data.frame", required=FALSE, id.name="detect_df")
+  detect_slot <- rk.XML.varslot("String variable(s) or vector", source="detect_selector", multi=TRUE, required=TRUE, id.name="detect_string")
+  detect_sfx <- rk.XML.input("New column suffix (Blank = overwrite, batch only)", id.name="detect_sfx")
+
   detect_pattern <- rk.XML.input("Pattern (regular expression)", id.name="detect_pattern")
 
   detect_dropdown <- rk.XML.dropdown(label = "Function", options = list(
@@ -56,29 +126,32 @@ local({
   detect_save_obj <- rk.XML.saveobj("Save result as", initial="stringr.detected", chk=TRUE, id.name="detect_save")
   detect_preview <- rk.XML.preview(mode = "data")
 
-  # CORRECTED: Two-column layout
-  main_dialog <- rk.XML.dialog(label="Detect & Locate Matches", child=rk.XML.row(
+  detect_dialog <- rk.XML.dialog(
+    label="Detect & Locate Matches",
+    child=rk.XML.row(
       detect_selector,
       rk.XML.col(
-          detect_slot,
-          detect_pattern,
-          rk.XML.frame(detect_dropdown, label="Detection Function"),
-          detect_save_obj,
-          detect_preview
+        rk.XML.tabbook(tabs=list(
+          "Data" = rk.XML.col(detect_df, detect_slot, rk.XML.stretch()),
+          "Options" = rk.XML.col(detect_pattern, rk.XML.frame(detect_dropdown, label="Detection Function"), rk.XML.stretch()),
+          "Output" = rk.XML.col(detect_sfx, detect_save_obj, rk.XML.stretch())
+        )),
+        detect_preview
       )
-  ))
+    )
+  )
+
+  logic_detect <- rk.XML.logic(
+  rk.XML.connect(governor = detect_df, get = "available", client = detect_selector, set = "root")
+)
 
   js_calc_main <- "
-    var string_vec = getValue('detect_string');
-    var pattern = getValue('detect_pattern');
-    var operation = getValue('detect_func');
-    echo('stringr.detected <- ' + operation + '(string=' + string_vec + ', pattern=\"' + pattern + '\")\\n');
+  var fn = 'stringr::' + getValue('detect_func') + '(string = __STR__, pattern = \"' + cleanStr(getValue('detect_pattern')) + '\")';
+  emitStringr('detect_df', 'detect_string', 'detect_sfx', 'stringr.detected', fn, false);
   "
   js_preview_main <- "
-    var string_vec = getValue('detect_string');
-    var pattern = getValue('detect_pattern');
-    var operation = getValue('detect_func');
-    echo('preview_data <- as.data.frame(' + operation + '(string=' + string_vec + ', pattern=\"' + pattern + '\"))\\n');
+  var fn = 'stringr::' + getValue('detect_func') + '(string = __STR__, pattern = \"' + cleanStr(getValue('detect_pattern')) + '\")';
+  emitStringr('detect_df', 'detect_string', 'detect_sfx', 'stringr.detected', fn, true);
   "
   js_print_main <- "
     var save_name = getValue('detect_save.objectname');
@@ -91,7 +164,9 @@ local({
   # Component 1: Mutate Strings
   # =========================================================================================
   mutate_selector <- rk.XML.varselector(id.name="mutate_selector")
-  mutate_slot <- rk.XML.varslot("String or vector to mutate", source="mutate_selector", required=TRUE, id.name="mutate_string")
+  mutate_df <- rk.XML.varslot("Data Frame (Optional, for Batch & Auto-Focus)", source="mutate_selector", classes="data.frame", required=FALSE, id.name="mutate_df")
+  mutate_slot <- rk.XML.varslot("String variable(s) or vector", source="mutate_selector", multi=TRUE, required=TRUE, id.name="mutate_string")
+  mutate_sfx <- rk.XML.input("New column suffix (Blank = overwrite, batch only)", id.name="mutate_sfx")
 
   mutate_dropdown <- rk.XML.dropdown(label="Function", options=list(
       "Convert to lower case"=list(val="str_to_lower", chk=TRUE),
@@ -103,49 +178,59 @@ local({
   mutate_save_obj <- rk.XML.saveobj("Save result as", initial="stringr.mutated", chk=TRUE, id.name="mutate_save")
   mutate_preview <- rk.XML.preview(mode = "data")
 
-  # CORRECTED: Two-column layout
-  mutate_dialog <- rk.XML.dialog(label="Mutate Strings", child=rk.XML.row(
+  mutate_dialog <- rk.XML.dialog(
+    label="Mutate Strings",
+    child=rk.XML.row(
       mutate_selector,
       rk.XML.col(
-          mutate_slot,
-          rk.XML.frame(mutate_dropdown, label="Mutation Function"),
-          mutate_save_obj,
-          mutate_preview
+        rk.XML.tabbook(tabs=list(
+          "Data" = rk.XML.col(mutate_df, mutate_slot, rk.XML.stretch()),
+          "Options" = rk.XML.col(rk.XML.frame(mutate_dropdown, label="Mutation Function"), rk.XML.stretch()),
+          "Output" = rk.XML.col(mutate_sfx, mutate_save_obj, rk.XML.stretch())
+        )),
+        mutate_preview
       )
-  ))
+    )
+  )
+
+logic_mutate <- rk.XML.logic(
+  rk.XML.connect(governor = mutate_df, get = "available", client = mutate_selector, set = "root")
+)
 
   mutate_component <- rk.plugin.component(
-      "Mutate Strings", xml=list(dialog=mutate_dialog),
-      js=list(
-        require="stringr",
-        calculate="
-          var string_vec = getValue('mutate_string');
-          var op = getValue('mutate_func');
-          echo('stringr.mutated <- ' + op + '(string=' + string_vec + ')\\n');
-        ",
-        preview="
-          var string_vec = getValue('mutate_string');
-          var op = getValue('mutate_func');
-          echo('preview_data <- as.data.frame(' + op + '(string=' + string_vec + '))\\n');
-        ",
-        printout="
-          var save_name = getValue('mutate_save.objectname');
-          if(getValue('mutate_save.active')){
-            echo('rk.header(\"Mutated string saved as: ' + save_name + '\", level=3)\\n');
-          }
-        "
-      ),
-      hierarchy=list("data", "String Manipulation (stringr)")
-  )
+    "Mutate Strings",
+    xml=list(dialog=mutate_dialog, logic=logic_mutate),
+    js=list(
+      require="stringr",
+      globals=js_helpers,
+      calculate="
+        var fn = 'stringr::' + getValue('mutate_func') + '(string = __STR__)';
+        emitStringr('mutate_df', 'mutate_string', 'mutate_sfx', 'stringr.mutated', fn, false);
+      ",
+      preview="
+        var fn = 'stringr::' + getValue('mutate_func') + '(string = __STR__)';
+        emitStringr('mutate_df', 'mutate_string', 'mutate_sfx', 'stringr.mutated', fn, true);
+      ",
+      printout="
+        var save_name = getValue('mutate_save.objectname');
+        if(getValue('mutate_save.active')){
+          echo('rk.header(\"Mutated string saved as: ' + save_name + '\", level=3)\\n');
+        }
+      "
+    ),
+    hierarchy=list("data", "String Manipulation (stringr)")
+)
 
   # =========================================================================================
   # Component 2: Extract from Strings
   # =========================================================================================
   extract_selector <- rk.XML.varselector(id.name="extract_selector")
-  extract_slot <- rk.XML.varslot("String or vector to extract from", source="extract_selector", required=TRUE, id.name="extract_string")
+  extract_df <- rk.XML.varslot("Data Frame (Optional, for Batch & Auto-Focus)", source="extract_selector", classes="data.frame", required=FALSE, id.name="extract_df")
+  extract_slot <- rk.XML.varslot("String variable(s) or vector", source="extract_selector", multi=TRUE, required=TRUE, id.name="extract_string")
   extract_pattern <- rk.XML.input("Pattern (for extract/match)", id.name="extract_pattern")
   extract_start <- rk.XML.spinbox("Start position (for str_sub)", initial=1, id.name="extract_start")
   extract_end <- rk.XML.spinbox("End position (for str_sub)", initial=5, id.name="extract_end")
+  extract_sfx <- rk.XML.input("New column suffix (Blank = overwrite, batch only)", id.name="extract_sfx")
 
   extract_dropdown <- rk.XML.dropdown(label="Function", options=list(
     "Extract by position (str_sub)"=list(val="str_sub", chk=TRUE),
@@ -157,45 +242,47 @@ local({
   extract_save_obj <- rk.XML.saveobj("Save result as", initial="stringr.extracted", chk=TRUE, id.name="extract_save")
   extract_preview <- rk.XML.preview(mode = "data")
 
-  # CORRECTED: Two-column layout
-  extract_dialog <- rk.XML.dialog(label="Extract from Strings", child=rk.XML.row(
+  extract_dialog <- rk.XML.dialog(
+    label="Extract from Strings",
+    child=rk.XML.row(
       extract_selector,
       rk.XML.col(
-          extract_slot,
-          rk.XML.frame(extract_dropdown, extract_pattern, rk.XML.row(extract_start, extract_end), label="Extraction Options"),
-          extract_save_obj,
-          extract_preview
+        rk.XML.tabbook(tabs=list(
+          "Data" = rk.XML.col(extract_df, extract_slot, rk.XML.stretch()),
+          "Options" = rk.XML.col(
+            rk.XML.frame(extract_dropdown, extract_pattern, rk.XML.row(extract_start, extract_end), label="Extraction Options"),
+            rk.XML.stretch()
+          ),
+          "Output" = rk.XML.col(extract_sfx, extract_save_obj, rk.XML.stretch())
+        )),
+        extract_preview
       )
-  ))
+    )
+  )
+
+  logic_extract <- rk.XML.logic(
+    rk.XML.connect(governor = extract_df, get = "available", client = extract_selector, set = "root")
+  )
 
   extract_component <- rk.plugin.component(
-      "Extract from Strings", xml=list(dialog=extract_dialog),
+      "Extract from Strings", xml = list(dialog = extract_dialog, logic = logic_extract),
       js=list(
         require="stringr",
+        globals = js_helpers,
         calculate="
-          var string_vec = getValue('extract_string');
-          var op = getValue('extract_func');
-          var command = 'stringr.extracted <- ' + op + '(string=' + string_vec;
-          if (op == 'str_sub') {
-            command += ', start=' + getValue('extract_start') + ', end=' + getValue('extract_end');
-          } else {
-            command += ', pattern=\"' + getValue('extract_pattern') + '\"';
-          }
-          command += ')';
-          echo(command + '\\n');
-        ",
-        preview="
-          var string_vec = getValue('extract_string');
-          var op = getValue('extract_func');
-          var command = 'preview_data <- as.data.frame(' + op + '(string=' + string_vec;
-          if (op == 'str_sub') {
-            command += ', start=' + getValue('extract_start') + ', end=' + getValue('extract_end');
-          } else {
-            command += ', pattern=\"' + getValue('extract_pattern') + '\"';
-          }
-          command += '))';
-          echo(command + '\\n');
-        ",
+       var op = getValue('extract_func');
+       var fn = (op === 'str_sub')
+         ? 'stringr::str_sub(string = __STR__, start = ' + getValue('extract_start') + ', end = ' + getValue('extract_end') + ')'
+         : 'stringr::' + op + '(string = __STR__, pattern = \"' + cleanStr(getValue('extract_pattern')) + '\")';
+       emitStringr('extract_df', 'extract_string', 'extract_sfx', 'stringr.extracted', fn, false);
+     ",
+     preview="
+       var op = getValue('extract_func');
+       var fn = (op === 'str_sub')
+         ? 'stringr::str_sub(string = __STR__, start = ' + getValue('extract_start') + ', end = ' + getValue('extract_end') + ')'
+         : 'stringr::' + op + '(string = __STR__, pattern = \"' + cleanStr(getValue('extract_pattern')) + '\")';
+       emitStringr('extract_df', 'extract_string', 'extract_sfx', 'stringr.extracted', fn, true);
+     ",
         printout="
           var save_name = getValue('extract_save.objectname');
           if(getValue('extract_save.active')){
@@ -209,10 +296,13 @@ local({
   # =========================================================================================
   # Component 3: Split Strings
   # =========================================================================================
+
   split_selector <- rk.XML.varselector(id.name="split_selector")
-  split_input <- rk.XML.varslot("String or vector to split", source="split_selector", required=TRUE, id.name="split_string")
+  split_df <- rk.XML.varslot("Data Frame (Optional, for Batch & Auto-Focus)", source="split_selector", classes="data.frame", required=FALSE, id.name="split_df")
+  split_input <- rk.XML.varslot("String variable(s) or vector", source="split_selector", multi=TRUE, required=TRUE, id.name="split_string")
   split_pattern <- rk.XML.input("Pattern to split by", id.name="split_pattern")
   split_n_pieces <- rk.XML.spinbox("Number of pieces (for str_split_fixed)", initial=2, id.name="split_n_pieces")
+  split_sfx <- rk.XML.input("New column suffix (Blank = overwrite, batch only)", id.name="split_sfx")
 
   split_dropdown <- rk.XML.dropdown(label="Function", options=list(
     "Split into a list of pieces"=list(val="str_split", chk=TRUE),
@@ -222,41 +312,47 @@ local({
   split_save_obj <- rk.XML.saveobj("Save result as", initial="stringr.split", chk=TRUE, id.name="split_save")
   split_preview <- rk.XML.preview(mode = "data")
 
-  # CORRECTED: Two-column layout
-  split_dialog <- rk.XML.dialog(label="Split Strings", child=rk.XML.row(
+  split_dialog <- rk.XML.dialog(
+    label="Split Strings",
+    child=rk.XML.row(
       split_selector,
       rk.XML.col(
-          split_input,
-          rk.XML.frame(split_dropdown, split_pattern, split_n_pieces, label="Function Options"),
-          split_save_obj,
-          split_preview
+        rk.XML.tabbook(tabs=list(
+          "Data" = rk.XML.col(split_df, split_input, rk.XML.stretch()),
+          "Options" = rk.XML.col(
+            rk.XML.frame(split_dropdown, split_pattern, split_n_pieces, label="Function Options"),
+            rk.XML.stretch()
+          ),
+          "Output" = rk.XML.col(split_sfx, split_save_obj, rk.XML.stretch())
+        )),
+        split_preview
       )
-  ))
+    )
+  )
+
+  logic_split <- rk.XML.logic(
+    rk.XML.connect(governor = split_df, get = "available", client = split_selector, set = "root")
+  )
 
   split_component <- rk.plugin.component(
-      "Split Strings", xml=list(dialog=split_dialog),
+      "Split Strings", xml = list(dialog = split_dialog, logic = logic_split),
       js=list(
         require="stringr",
+        globals = js_helpers,
         calculate="
-          var string_vec = getValue('split_string');
-          var op = getValue('split_func');
-          var command = 'stringr.split <- ' + op + '(string=' + string_vec + ', pattern=\"' + getValue('split_pattern') + '\"';
-          if (op == 'str_split_fixed') {
-            command += ', n=' + getValue('split_n_pieces');
-          }
-          command += ')';
-          echo(command + '\\n');
-        ",
-        preview="
-          var string_vec = getValue('split_string');
-          var op = getValue('split_func');
-          var command = 'preview_data <- as.data.frame(' + op + '(string=' + string_vec + ', pattern=\"' + getValue('split_pattern') + '\"';
-          if (op == 'str_split_fixed') {
-            command += ', n=' + getValue('split_n_pieces');
-          }
-          command += '))';
-          echo(command + '\\n');
-        ",
+       var op = getValue('extract_func');
+       var fn = (op === 'str_sub')
+         ? 'stringr::str_sub(string = __STR__, start = ' + getValue('extract_start') + ', end = ' + getValue('extract_end') + ')'
+         : 'stringr::' + op + '(string = __STR__, pattern = \"' + cleanStr(getValue('extract_pattern')) + '\")';
+       emitStringr('extract_df', 'extract_string', 'extract_sfx', 'stringr.extracted', fn, false);
+     ",
+     preview="
+       var op = getValue('extract_func');
+       var fn = (op === 'str_sub')
+         ? 'stringr::str_sub(string = __STR__, start = ' + getValue('extract_start') + ', end = ' + getValue('extract_end') + ')'
+         : 'stringr::' + op + '(string = __STR__, pattern = \"' + cleanStr(getValue('extract_pattern')) + '\")';
+       emitStringr('extract_df', 'extract_string', 'extract_sfx', 'stringr.extracted', fn, true);
+     ",
         printout="
           var save_name = getValue('split_save.objectname');
           if(getValue('split_save.active')){
@@ -271,9 +367,11 @@ local({
   # Component 4: Manage Length
   # =========================================================================================
   len_selector <- rk.XML.varselector(id.name="len_selector")
-  len_slot <- rk.XML.varslot("String or vector to manage", source="len_selector", required=TRUE, id.name="len_string")
+  len_df <- rk.XML.varslot("Data Frame (Optional, for Batch & Auto-Focus)", source="len_selector", classes="data.frame", required=FALSE, id.name="len_df")
+  len_slot <- rk.XML.varslot("String variable(s) or vector", source="len_selector", multi=TRUE, required=TRUE, id.name="len_string")
   len_width <- rk.XML.spinbox("Width", initial=10, id.name="len_width")
   len_side_pad <- rk.XML.dropdown("Side", options=list("left"=list(val="left",chk=T), "right"=list(val="right"), "both"=list(val="both")), id.name="len_side")
+  len_sfx <- rk.XML.input("New column suffix (Blank = overwrite, batch only)", id.name="len_sfx")
 
   len_dropdown <- rk.XML.dropdown(label="Function", options=list(
     "Trim whitespace"=list(val="str_trim", chk=TRUE),
@@ -286,47 +384,47 @@ local({
   len_save_obj <- rk.XML.saveobj("Save result as", initial="stringr.length_managed", chk=TRUE, id.name="len_save")
   len_preview <- rk.XML.preview(mode = "data")
 
-  # CORRECTED: Two-column layout
-  len_dialog <- rk.XML.dialog(label="Manage String Length", child=rk.XML.row(
+  len_dialog <- rk.XML.dialog(
+    label="Manage String Length",
+    child=rk.XML.row(
       len_selector,
       rk.XML.col(
-        len_slot,
-        rk.XML.frame(len_dropdown, len_width, len_side_pad, label="Management Options"),
-        len_save_obj,
+        rk.XML.tabbook(tabs=list(
+          "Data" = rk.XML.col(len_df, len_slot, rk.XML.stretch()),
+          "Options" = rk.XML.col(
+            rk.XML.frame(len_dropdown, len_width, len_side_pad, label="Management Options"),
+            rk.XML.stretch()
+          ),
+          "Output" = rk.XML.col(len_sfx, len_save_obj, rk.XML.stretch())
+        )),
         len_preview
       )
-  ))
+    )
+  )
+
+  logic_len <- rk.XML.logic(
+    rk.XML.connect(governor = len_df, get = "available", client = len_selector, set = "root")
+  )
 
   len_component <- rk.plugin.component(
-      "Manage String Length", xml=list(dialog=len_dialog),
+      "Manage String Length", xml = list(dialog = len_dialog, logic = logic_len),
       js=list(
         require="stringr",
+        globals = js_helpers,
         calculate="
-          var string_vec = getValue('len_string');
-          var op = getValue('len_func');
-          var command = 'stringr.length_managed <- ' + op + '(string=' + string_vec;
-          if (op == 'str_pad' || op == 'str_trunc') {
-            command += ', width=' + getValue('len_width');
-            if (op == 'str_pad') {
-               command += ', side=\"' + getValue('len_side') + '\"';
-            }
-          }
-          command += ')';
-          echo(command + '\\n');
-        ",
-        preview="
-          var string_vec = getValue('len_string');
-          var op = getValue('len_func');
-          var command = 'preview_data <- as.data.frame(' + op + '(string=' + string_vec;
-          if (op == 'str_pad' || op == 'str_trunc') {
-            command += ', width=' + getValue('len_width');
-            if (op == 'str_pad') {
-               command += ', side=\"' + getValue('len_side') + '\"';
-            }
-          }
-          command += '))';
-          echo(command + '\\n');
-        ",
+       var op = getValue('extract_func');
+       var fn = (op === 'str_sub')
+         ? 'stringr::str_sub(string = __STR__, start = ' + getValue('extract_start') + ', end = ' + getValue('extract_end') + ')'
+         : 'stringr::' + op + '(string = __STR__, pattern = \"' + cleanStr(getValue('extract_pattern')) + '\")';
+       emitStringr('extract_df', 'extract_string', 'extract_sfx', 'stringr.extracted', fn, false);
+     ",
+     preview="
+       var op = getValue('extract_func');
+       var fn = (op === 'str_sub')
+         ? 'stringr::str_sub(string = __STR__, start = ' + getValue('extract_start') + ', end = ' + getValue('extract_end') + ')'
+         : 'stringr::' + op + '(string = __STR__, pattern = \"' + cleanStr(getValue('extract_pattern')) + '\")';
+       emitStringr('extract_df', 'extract_string', 'extract_sfx', 'stringr.extracted', fn, true);
+     ",
         printout="
           var save_name = getValue('len_save.objectname');
           if(getValue('len_save.active')){
@@ -343,12 +441,13 @@ local({
   rk.plugin.skeleton(
     about = package_about,
     dependencies = dependencies.info,
-    xml = list(dialog = main_dialog),
+    xml = list(dialog = detect_dialog, logic = logic_detect),
     js = list(
         require = "stringr",
         calculate = js_calc_main,
         preview = js_preview_main,
-        printout = js_print_main
+        printout = js_print_main,
+        globals = js_helpers
     ),
     rkh = list(help = help_main),
     components = list(mutate_component, extract_component, split_component, len_component),

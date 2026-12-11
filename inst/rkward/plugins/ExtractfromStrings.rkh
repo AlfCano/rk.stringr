@@ -14,8 +14,12 @@
 		</section>
 	-->
 	<settings>
+		<caption id="tab_Data" />
+		<setting id="extract_df">
+		</setting>
 		<setting id="extract_string">
 		</setting>
+		<caption id="tab_Options" />
 		<caption id="frm_ExtrctnO" />
 		<setting id="extract_func">
 		</setting>
@@ -24,6 +28,9 @@
 		<setting id="extract_start">
 		</setting>
 		<setting id="extract_end">
+		</setting>
+		<caption id="tab_Output" />
+		<setting id="extract_sfx">
 		</setting>
 		<setting id="extract_save">
 		</setting>

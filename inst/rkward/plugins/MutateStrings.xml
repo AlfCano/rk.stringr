@@ -11,27 +11,41 @@
 		</dependencies>
 	-->
 	<logic>
-		<!--
-			<convert id="!edit!" sources="!edit!" mode="equals" standard="!edit!" />
-		-->
-		<!--
-			<connect governor="!edit!.state" client="!edit!.enabled" />
-		-->
+		<connect governor="mutate_df.available" client="mutate_selector.root" />
 	</logic>
 	<dialog label="Mutate Strings">
-		<row id="row_vSMFMFFCCC">
+		<row id="row_vDDDFOBAFS">
 			<varselector id="mutate_selector" />
-			<column id="clm_vSMFMFFCCC">
-				<varslot id="mutate_string" label="String or vector to mutate" source="mutate_selector" required="true" />
-				<frame label="Mutation Function" id="frm_MttnFnct">
-					<dropdown id="mutate_func" label="Function">
-						<option label="Convert to lower case" value="str_to_lower" checked="true" />
-						<option label="Convert to upper case" value="str_to_upper" />
-						<option label="Convert to title case" value="str_to_title" />
-						<option label="Convert to sentence case" value="str_to_sentence" />
-					</dropdown>
-				</frame>
-				<saveobject label="Save result as" checkable="true" checked="true" initial="stringr.mutated" id="mutate_save" />
+			<column id="clm_tDDDFOBAFS">
+				<tabbook>
+					<tab label="Data" id="tab_Data">
+						<column id="clm_vrsDFOBAFS">
+							<varslot id="mutate_df" label="Data Frame (Optional, for Batch &amp; Auto-Focus)" source="mutate_selector" classes="data.frame" />
+							<varslot id="mutate_string" label="String variable(s) or vector" source="mutate_selector" required="true" multi="true" />
+							<stretch />
+						</column>
+					</tab>
+					<tab label="Options" id="tab_Options">
+						<column id="clm_fMFMFFCCCC">
+							<frame label="Mutation Function" id="frm_MttnFnct">
+								<dropdown id="mutate_func" label="Function">
+									<option label="Convert to lower case" value="str_to_lower" checked="true" />
+									<option label="Convert to upper case" value="str_to_upper" />
+									<option label="Convert to title case" value="str_to_title" />
+									<option label="Convert to sentence case" value="str_to_sentence" />
+								</dropdown>
+							</frame>
+							<stretch />
+						</column>
+					</tab>
+					<tab label="Output" id="tab_Output">
+						<column id="clm_inptlblNBS">
+							<input label="New column suffix (Blank = overwrite, batch only)" id="mutate_sfx" />
+							<saveobject label="Save result as" checkable="true" checked="true" initial="stringr.mutated" id="mutate_save" />
+							<stretch />
+						</column>
+					</tab>
+				</tabbook>
 				<preview label="Preview" id="prv_Preview" mode="data" />
 			</column>
 		</row>

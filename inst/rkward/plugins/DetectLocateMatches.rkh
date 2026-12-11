@@ -17,12 +17,19 @@
 		</section>
 	-->
 	<settings>
+		<caption id="tab_Data" />
+		<setting id="detect_df">
+		</setting>
 		<setting id="detect_string">
 		</setting>
+		<caption id="tab_Options" />
 		<setting id="detect_pattern">
 		</setting>
 		<caption id="frm_DtctnFnc" />
 		<setting id="detect_func">
+		</setting>
+		<caption id="tab_Output" />
+		<setting id="detect_sfx">
 		</setting>
 		<setting id="detect_save">
 		</setting>

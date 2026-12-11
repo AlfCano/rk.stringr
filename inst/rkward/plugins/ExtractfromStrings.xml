@@ -11,32 +11,46 @@
 		</dependencies>
 	-->
 	<logic>
-		<!--
-			<convert id="!edit!" sources="!edit!" mode="equals" standard="!edit!" />
-		-->
-		<!--
-			<connect governor="!edit!.state" client="!edit!.enabled" />
-		-->
+		<connect governor="extract_df.available" client="extract_selector.root" />
 	</logic>
 	<dialog label="Extract from Strings">
-		<row id="row_vSEOEOFEEE">
+		<row id="row_vDDDFOBAFS">
 			<varselector id="extract_selector" />
-			<column id="clm_vSEOEOFEEE">
-				<varslot id="extract_string" label="String or vector to extract from" source="extract_selector" required="true" />
-				<frame label="Extraction Options" id="frm_ExtrctnO">
-					<dropdown id="extract_func" label="Function">
-						<option label="Extract by position (str_sub)" value="str_sub" checked="true" />
-						<option label="Extract first matching group (str_extract)" value="str_extract" />
-						<option label="Extract all matching groups (str_extract_all)" value="str_extract_all" />
-						<option label="Extract capture groups (str_match)" value="str_match" />
-					</dropdown>
-					<input label="Pattern (for extract/match)" id="extract_pattern" />
-					<row id="row_spnbxlS1E5">
-						<spinbox label="Start position (for str_sub)" id="extract_start" initial="1" />
-						<spinbox label="End position (for str_sub)" id="extract_end" initial="5" />
-					</row>
-				</frame>
-				<saveobject label="Save result as" checkable="true" checked="true" initial="stringr.extracted" id="extract_save" />
+			<column id="clm_tDDDFOBAFS">
+				<tabbook>
+					<tab label="Data" id="tab_Data">
+						<column id="clm_vrsDFOBAFS">
+							<varslot id="extract_df" label="Data Frame (Optional, for Batch &amp; Auto-Focus)" source="extract_selector" classes="data.frame" />
+							<varslot id="extract_string" label="String variable(s) or vector" source="extract_selector" required="true" multi="true" />
+							<stretch />
+						</column>
+					</tab>
+					<tab label="Options" id="tab_Options">
+						<column id="clm_fEOEOFEEEE">
+							<frame label="Extraction Options" id="frm_ExtrctnO">
+								<dropdown id="extract_func" label="Function">
+									<option label="Extract by position (str_sub)" value="str_sub" checked="true" />
+									<option label="Extract first matching group (str_extract)" value="str_extract" />
+									<option label="Extract all matching groups (str_extract_all)" value="str_extract_all" />
+									<option label="Extract capture groups (str_match)" value="str_match" />
+								</dropdown>
+								<input label="Pattern (for extract/match)" id="extract_pattern" />
+								<row id="row_spnbxlS1E5">
+									<spinbox label="Start position (for str_sub)" id="extract_start" initial="1" />
+									<spinbox label="End position (for str_sub)" id="extract_end" initial="5" />
+								</row>
+							</frame>
+							<stretch />
+						</column>
+					</tab>
+					<tab label="Output" id="tab_Output">
+						<column id="clm_inptlblNBS">
+							<input label="New column suffix (Blank = overwrite, batch only)" id="extract_sfx" />
+							<saveobject label="Save result as" checkable="true" checked="true" initial="stringr.extracted" id="extract_save" />
+							<stretch />
+						</column>
+					</tab>
+				</tabbook>
 				<preview label="Preview" id="prv_Preview" mode="data" />
 			</column>
 		</row>

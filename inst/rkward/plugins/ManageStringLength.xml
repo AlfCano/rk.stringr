@@ -11,34 +11,48 @@
 		</dependencies>
 	-->
 	<logic>
-		<!--
-			<convert id="!edit!" sources="!edit!" mode="equals" standard="!edit!" />
-		-->
-		<!--
-			<connect governor="!edit!.state" client="!edit!.enabled" />
-		-->
+		<connect governor="len_df.available" client="len_selector.root" />
 	</logic>
 	<dialog label="Manage String Length">
-		<row id="row_vSMOMOFTSG">
+		<row id="row_vDDDFOBAFS">
 			<varselector id="len_selector" />
-			<column id="clm_vSMOMOFTSG">
-				<varslot id="len_string" label="String or vector to manage" source="len_selector" required="true" />
-				<frame label="Management Options" id="frm_MngmntOp">
-					<dropdown id="len_func" label="Function">
-						<option label="Trim whitespace" value="str_trim" checked="true" />
-						<option label="Squish whitespace" value="str_squish" />
-						<option label="Get string length(s)" value="str_length" />
-						<option label="Pad string to a fixed width" value="str_pad" />
-						<option label="Truncate string to a fixed width" value="str_trunc" />
-					</dropdown>
-					<spinbox label="Width" id="len_width" initial="10" />
-					<dropdown id="len_side" label="Side">
-						<option label="left" value="left" checked="true" />
-						<option label="right" value="right" />
-						<option label="both" value="both" />
-					</dropdown>
-				</frame>
-				<saveobject label="Save result as" checkable="true" checked="true" initial="stringr.length_managed" id="len_save" />
+			<column id="clm_tDDDFOBAFS">
+				<tabbook>
+					<tab label="Data" id="tab_Data">
+						<column id="clm_vrsDFOBAFS">
+							<varslot id="len_df" label="Data Frame (Optional, for Batch &amp; Auto-Focus)" source="len_selector" classes="data.frame" />
+							<varslot id="len_string" label="String variable(s) or vector" source="len_selector" required="true" multi="true" />
+							<stretch />
+						</column>
+					</tab>
+					<tab label="Options" id="tab_Options">
+						<column id="clm_fMOMOFTSGP">
+							<frame label="Management Options" id="frm_MngmntOp">
+								<dropdown id="len_func" label="Function">
+									<option label="Trim whitespace" value="str_trim" checked="true" />
+									<option label="Squish whitespace" value="str_squish" />
+									<option label="Get string length(s)" value="str_length" />
+									<option label="Pad string to a fixed width" value="str_pad" />
+									<option label="Truncate string to a fixed width" value="str_trunc" />
+								</dropdown>
+								<spinbox label="Width" id="len_width" initial="10" />
+								<dropdown id="len_side" label="Side">
+									<option label="left" value="left" checked="true" />
+									<option label="right" value="right" />
+									<option label="both" value="both" />
+								</dropdown>
+							</frame>
+							<stretch />
+						</column>
+					</tab>
+					<tab label="Output" id="tab_Output">
+						<column id="clm_inptlblNBS">
+							<input label="New column suffix (Blank = overwrite, batch only)" id="len_sfx" />
+							<saveobject label="Save result as" checkable="true" checked="true" initial="stringr.length_managed" id="len_save" />
+							<stretch />
+						</column>
+					</tab>
+				</tabbook>
 				<preview label="Preview" id="prv_Preview" mode="data" />
 			</column>
 		</row>

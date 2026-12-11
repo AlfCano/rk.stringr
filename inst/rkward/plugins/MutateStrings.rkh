@@ -14,10 +14,17 @@
 		</section>
 	-->
 	<settings>
+		<caption id="tab_Data" />
+		<setting id="mutate_df">
+		</setting>
 		<setting id="mutate_string">
 		</setting>
+		<caption id="tab_Options" />
 		<caption id="frm_MttnFnct" />
 		<setting id="mutate_func">
+		</setting>
+		<caption id="tab_Output" />
+		<setting id="mutate_sfx">
 		</setting>
 		<setting id="mutate_save">
 		</setting>

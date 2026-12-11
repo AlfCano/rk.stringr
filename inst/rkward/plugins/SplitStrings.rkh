@@ -14,14 +14,21 @@
 		</section>
 	-->
 	<settings>
+		<caption id="tab_Data" />
+		<setting id="split_df">
+		</setting>
 		<setting id="split_string">
 		</setting>
+		<caption id="tab_Options" />
 		<caption id="frm_FnctnOpt" />
 		<setting id="split_func">
 		</setting>
 		<setting id="split_pattern">
 		</setting>
 		<setting id="split_n_pieces">
+		</setting>
+		<caption id="tab_Output" />
+		<setting id="split_sfx">
 		</setting>
 		<setting id="split_save">
 		</setting>

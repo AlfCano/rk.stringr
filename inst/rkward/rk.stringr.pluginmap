@@ -20,8 +20,8 @@
 		name="rk.stringr"
 		shortinfo="An RKWard plugin for string manipulation using the 'stringr' library."
 		longinfo="An RKWard plugin for string manipulation using the 'stringr' library."
-		version="0.1.1"
-		releasedate="2026-03-07"
+		version="0.2.0"
+		releasedate="2026-12-11"
 		url="https://github.com/AlfCano/rk.stringr"
 		license="GPL (&gt;= 3)"
 	>

@@ -11,30 +11,44 @@
 		</dependencies>
 	-->
 	<logic>
-		<!--
-			<convert id="!edit!" sources="!edit!" mode="equals" standard="!edit!" />
-		-->
-		<!--
-			<connect governor="!edit!.state" client="!edit!.enabled" />
-		-->
+		<connect governor="detect_df.available" client="detect_selector.root" />
 	</logic>
 	<dialog label="Detect &amp; Locate Matches">
-		<row id="row_vSPDFDFFDT">
+		<row id="row_vDDDFOBAFS">
 			<varselector id="detect_selector" />
-			<column id="clm_vSPDFDFFDT">
-				<varslot id="detect_string" label="String or vector to search" source="detect_selector" required="true" />
-				<input label="Pattern (regular expression)" id="detect_pattern" />
-				<frame label="Detection Function" id="frm_DtctnFnc">
-					<dropdown id="detect_func" label="Function">
-						<option label="Detect matches (TRUE/FALSE)" value="str_detect" checked="true" />
-						<option label="Count number of matches" value="str_count" />
-						<option label="Locate first match position" value="str_locate" />
-						<option label="Locate all match positions" value="str_locate_all" />
-						<option label="Check if string starts with pattern" value="str_starts" />
-						<option label="Check if string ends with pattern" value="str_ends" />
-					</dropdown>
-				</frame>
-				<saveobject label="Save result as" checkable="true" checked="true" initial="stringr.detected" id="detect_save" />
+			<column id="clm_tDDDFOBAFS">
+				<tabbook>
+					<tab label="Data" id="tab_Data">
+						<column id="clm_vrsDFOBAFS">
+							<varslot id="detect_df" label="Data Frame (Optional, for Batch &amp; Auto-Focus)" source="detect_selector" classes="data.frame" />
+							<varslot id="detect_string" label="String variable(s) or vector" source="detect_selector" required="true" multi="true" />
+							<stretch />
+						</column>
+					</tab>
+					<tab label="Options" id="tab_Options">
+						<column id="clm_iPDFDFFDTR">
+							<input label="Pattern (regular expression)" id="detect_pattern" />
+							<frame label="Detection Function" id="frm_DtctnFnc">
+								<dropdown id="detect_func" label="Function">
+									<option label="Detect matches (TRUE/FALSE)" value="str_detect" checked="true" />
+									<option label="Count number of matches" value="str_count" />
+									<option label="Locate first match position" value="str_locate" />
+									<option label="Locate all match positions" value="str_locate_all" />
+									<option label="Check if string starts with pattern" value="str_starts" />
+									<option label="Check if string ends with pattern" value="str_ends" />
+								</dropdown>
+							</frame>
+							<stretch />
+						</column>
+					</tab>
+					<tab label="Output" id="tab_Output">
+						<column id="clm_inptlblNBS">
+							<input label="New column suffix (Blank = overwrite, batch only)" id="detect_sfx" />
+							<saveobject label="Save result as" checkable="true" checked="true" initial="stringr.detected" id="detect_save" />
+							<stretch />
+						</column>
+					</tab>
+				</tabbook>
 				<preview label="Preview" id="prv_Preview" mode="data" />
 			</column>
 		</row>

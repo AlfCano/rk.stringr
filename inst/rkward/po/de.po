@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: rk.stringr 0.1.1\n"
+"Project-Id-Version: rk.stringr 0.2.0\n"
 "Report-Msgid-Bugs-To: alfonso.cano@correo.buap.mx\n"
 "POT-Creation-Date: 2026-03-07 07:41-0600\n"
 "PO-Revision-Date: 2026-03-07 07:41-0600\n"
@@ -32,13 +32,8 @@ msgstr "Zeichenketten teilen"
 msgid "Manage String Length"
 msgstr "Zeichenkettenlänge verwalten"
 
-# --- Main: Detect Matches ---
-
 msgid "Detect, locate, or count pattern matches in a character vector."
 msgstr "Musterübereinstimmungen in einem Zeichenvektor erkennen, lokalisieren oder zählen."
-
-msgid "String or vector to search"
-msgstr "Zu durchsuchende Zeichenkette oder Vektor"
 
 msgid "Pattern (regular expression)"
 msgstr "Muster (regulärer Ausdruck)"
@@ -70,11 +65,6 @@ msgstr "Ergebnis speichern als"
 msgid "Detection result saved as: "
 msgstr "Erkennungsergebnis gespeichert als: "
 
-# --- Component 1: Mutate Strings ---
-
-msgid "String or vector to mutate"
-msgstr "Zu ändernde Zeichenkette oder Vektor"
-
 msgid "Mutation Function"
 msgstr "Änderungsfunktion"
 
@@ -92,11 +82,6 @@ msgstr "In Satzschreibweise umwandeln"
 
 msgid "Mutated string saved as: "
 msgstr "Geänderte Zeichenkette gespeichert als: "
-
-# --- Component 2: Extract ---
-
-msgid "String or vector to extract from"
-msgstr "Zeichenkette oder Vektor, aus dem extrahiert wird"
 
 msgid "Pattern (for extract/match)"
 msgstr "Muster (für Extraktion/Abgleich)"
@@ -125,11 +110,6 @@ msgstr "Erfassungsgruppen extrahieren (str_match)"
 msgid "Extraction result saved as: "
 msgstr "Extraktionsergebnis gespeichert als: "
 
-# --- Component 3: Split ---
-
-msgid "String or vector to split"
-msgstr "Zu teilende Zeichenkette oder Vektor"
-
 msgid "Pattern to split by"
 msgstr "Muster zum Teilen"
 
@@ -147,11 +127,6 @@ msgstr "In eine feste Anzahl von Stücken teilen"
 
 msgid "Split result saved as: "
 msgstr "Teilungsergebnis gespeichert als: "
-
-# --- Component 4: Manage Length ---
-
-msgid "String or vector to manage"
-msgstr "Zu verwaltende Zeichenkette oder Vektor"
 
 msgid "Width"
 msgstr "Breite"
@@ -179,3 +154,21 @@ msgstr "Zeichenkette auf feste Breite kürzen"
 
 msgid "Result saved as: "
 msgstr "Ergebnis gespeichert als: "
+
+msgid "Data Frame (Optional, for Batch & Auto-Focus)"
+msgstr "Data Frame (Optional, für Stapelverarbeitung & Auto-Focus)"
+
+msgid "String variable(s) or vector"
+msgstr "Textvariable(n) oder Vektor"
+
+msgid "New column suffix (Blank = overwrite, batch only)"
+msgstr "Suffix für neue Spalten (Leer = überschreiben, nur Stapel)"
+
+msgid "Data"
+msgstr "Daten"
+
+msgid "Options"
+msgstr "Optionen"
+
+msgid "Output"
+msgstr "Ausgabe"

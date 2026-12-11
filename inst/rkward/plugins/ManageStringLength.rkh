@@ -14,14 +14,21 @@
 		</section>
 	-->
 	<settings>
+		<caption id="tab_Data" />
+		<setting id="len_df">
+		</setting>
 		<setting id="len_string">
 		</setting>
+		<caption id="tab_Options" />
 		<caption id="frm_MngmntOp" />
 		<setting id="len_func">
 		</setting>
 		<setting id="len_width">
 		</setting>
 		<setting id="len_side">
+		</setting>
+		<caption id="tab_Output" />
+		<setting id="len_sfx">
 		</setting>
 		<setting id="len_save">
 		</setting>
